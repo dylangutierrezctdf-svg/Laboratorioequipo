@@ -20,5 +20,18 @@ public class ConversorTemperatura {
         } else if (unidadOrigen.equals("Rankine")) {
             celsius = (valor - 491.67) * 5.0 / 9.0;
         }
+        double resultado = 0;
+
+        if (unidadDestino.equals("Celsius")) {
+            resultado = celsius;
+        } else if (unidadDestino.equals("Fahrenheit")) {
+            resultado = celsius * 9.0 / 5.0 + 32;
+        } else if (unidadDestino.equals("Kelvin")) {
+            resultado = celsius + 273.15;
+        } else if (unidadDestino.equals("Rankine")) {
+            resultado = (celsius + 273.15) * 9.0 / 5.0;
+        }
+
+        return resultado;
     }
 }
