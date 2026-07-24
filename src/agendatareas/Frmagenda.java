@@ -11,14 +11,17 @@ package agendatareas;
 public class FrmAgenda extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmAgenda.class.getName());
-
+  private final controladorAgenda controlador;                              
+    private final javax.swing.DefaultListModel<String> modeloLista;
     /**
      * Creates new form FrmAgenda
      */
     public FrmAgenda() {
         initComponents();
+         controlador = new controladorAgenda();
+        modeloLista = new javax.swing.DefaultListModel<>();
+        listaTareas.setModel(modeloLista);
     }
-
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -28,22 +31,164 @@ public class FrmAgenda extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jInternalFrame1 = new javax.swing.JInternalFrame();
+        jTabbedPane1 = new javax.swing.JTabbedPane();
+        jInternalFrame2 = new javax.swing.JInternalFrame();
+        jLabel1 = new javax.swing.JLabel();
+        txtTarea = new javax.swing.JTextField();
+        btnAgregar = new javax.swing.JToggleButton();
+        btnRealizado = new javax.swing.JToggleButton();
+        btnBorrar = new javax.swing.JToggleButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        listaTareas = new javax.swing.JList<>();
+
+        jInternalFrame1.setVisible(true);
+
+        javax.swing.GroupLayout jInternalFrame1Layout = new javax.swing.GroupLayout(jInternalFrame1.getContentPane());
+        jInternalFrame1.getContentPane().setLayout(jInternalFrame1Layout);
+        jInternalFrame1Layout.setHorizontalGroup(
+            jInternalFrame1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 0, Short.MAX_VALUE)
+        );
+        jInternalFrame1Layout.setVerticalGroup(
+            jInternalFrame1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 0, Short.MAX_VALUE)
+        );
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        jInternalFrame2.setVisible(true);
+
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel1.setText("Tarea");
+
+        txtTarea.addActionListener(this::txtTareaActionPerformed);
+
+        btnAgregar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/agendatareas/icon/add_48.png"))); // NOI18N
+        btnAgregar.addActionListener(this::btnAgregarActionPerformed);
+
+        btnRealizado.setIcon(new javax.swing.ImageIcon(getClass().getResource("/agendatareas/icon/accepted_48.png"))); // NOI18N
+        btnRealizado.addActionListener(this::btnRealizadoActionPerformed);
+
+        btnBorrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/agendatareas/icon/application_exit (4).png"))); // NOI18N
+        btnBorrar.addActionListener(this::btnBorrarActionPerformed);
+
+        listaTareas.setModel(new javax.swing.AbstractListModel<String>() {
+            String[] strings = { "Item 1", "Item 2", "Item 3", "Item 4", "Item 5" };
+            public int getSize() { return strings.length; }
+            public String getElementAt(int i) { return strings[i]; }
+        });
+        jScrollPane1.setViewportView(listaTareas);
+
+        javax.swing.GroupLayout jInternalFrame2Layout = new javax.swing.GroupLayout(jInternalFrame2.getContentPane());
+        jInternalFrame2.getContentPane().setLayout(jInternalFrame2Layout);
+        jInternalFrame2Layout.setHorizontalGroup(
+            jInternalFrame2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jInternalFrame2Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jInternalFrame2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jInternalFrame2Layout.createSequentialGroup()
+                        .addComponent(txtTarea, javax.swing.GroupLayout.PREFERRED_SIZE, 430, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnAgregar, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnRealizado, javax.swing.GroupLayout.PREFERRED_SIZE, 61, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(btnBorrar, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 324, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(180, Short.MAX_VALUE))
+        );
+        jInternalFrame2Layout.setVerticalGroup(
+            jInternalFrame2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jInternalFrame2Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jInternalFrame2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(txtTarea, javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(btnRealizado, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnBorrar, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnAgregar, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(108, Short.MAX_VALUE))
+        );
+
+        jTabbedPane1.addTab("tab1", jInternalFrame2);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(20, Short.MAX_VALUE)
+                .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 392, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(129, 129, 129))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 235, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(169, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void txtTareaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtTareaActionPerformed
+       
+    }//GEN-LAST:event_txtTareaActionPerformed
+
+    private void btnAgregarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarActionPerformed
+            String texto = txtTarea.getText().trim();
+        if (!texto.isEmpty()) {
+            controlador.agregar(texto);
+            txtTarea.setText("");
+            actualizarLista();
+        }                                                             
+    }//GEN-LAST:event_btnAgregarActionPerformed
+
+    private void btnRealizadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRealizadoActionPerformed
+       btnRealizado.setIcon(new javax.swing.ImageIcon(getClass().getResource("/agendatareas/icon/accepted_48.png"))); // NOI18N
+btnRealizado.addActionListener(this::btnRealizadoActionPerformed);
+    String seleccionado = listaTareas.getSelectedValue();
+    if (seleccionado != null) {
+        String descripcion = seleccionado.split(" - ")[0].trim();
+        controlador.completar(descripcion);
+        actualizarLista();
+    }
+    }//GEN-LAST:event_btnRealizadoActionPerformed
+
+    private void btnBorrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBorrarActionPerformed
+        String seleccionado = listaTareas.getSelectedValue();
+    if (seleccionado != null) {
+        String descripcion = seleccionado.split(" - ")[0].trim();
+        if (!controlador.estaCompletada(descripcion)) {
+            int respuesta = javax.swing.JOptionPane.showConfirmDialog(
+                    this,
+                    "La tarea \"" + descripcion + "\" está pendiente. ¿Eliminarla de todas formas?",
+                    "Confirmar eliminación",
+                    javax.swing.JOptionPane.YES_NO_OPTION);
+            if (respuesta != javax.swing.JOptionPane.YES_OPTION) {
+                return;
+            }
+        }
+        controlador.eliminar(descripcion);
+        actualizarLista();
+    }
+
+    }//GEN-LAST:event_btnBorrarActionPerformed
+    private void actualizarLista() {
+    modeloLista.clear();
+    for (AgendaTarea t : controlador.getListatareas().getTareas()) {
+        if (t != null) {
+            String estadoTexto = t.isEstado() ? "Completada" : "Pendiente";
+            modeloLista.addElement(t.getTarea() + " - " + estadoTexto);
+        }
+    }
+    }
     /**
      * @param args the command line arguments
      */
@@ -70,5 +215,15 @@ public class FrmAgenda extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JToggleButton btnAgregar;
+    private javax.swing.JToggleButton btnBorrar;
+    private javax.swing.JToggleButton btnRealizado;
+    private javax.swing.JInternalFrame jInternalFrame1;
+    private javax.swing.JInternalFrame jInternalFrame2;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTabbedPane jTabbedPane1;
+    private javax.swing.JList<String> listaTareas;
+    private javax.swing.JTextField txtTarea;
     // End of variables declaration//GEN-END:variables
 }
