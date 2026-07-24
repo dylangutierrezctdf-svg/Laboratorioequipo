@@ -8,14 +8,14 @@ package agendatareas;
  *
  * @author pg610
  */
-public class Frmagenda extends javax.swing.JFrame {
+public class FrmAgenda extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Frmagenda.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmAgenda.class.getName());
 
     /**
-     * Creates new form Frmagenda
+     * Creates new form FrmAgenda
      */
-    public Frmagenda() {
+    public FrmAgenda() {
         initComponents();
     }
 
@@ -66,7 +66,7 @@ public class Frmagenda extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new Frmagenda().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new FrmAgenda().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
