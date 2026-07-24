@@ -10,27 +10,35 @@ package agendatareas;
  */
 public class controladorAgenda {
 
-    private ListaTareas ListaTareas;
-
-    public ListaTareas getListatareas() {
-        return ListaTareas;
-    }
+    private ListaTareas listaTareas;
 
     public controladorAgenda() {
-        this.ListaTareas = new ListaTareas();
+        this.listaTareas = new ListaTareas();
     }
 
-    public void agregar(String descripcion){
-        ListaTareas.agregar(descripcion);
+    public ListaTareas getListatareas() {
+        return listaTareas;
     }
 
-    public void eliminar(String descripcion){
-        ListaTareas.eliminar(descripcion);
+    public void agregar(String tarea) {
+        listaTareas.agregar(tarea);
     }
 
-    public void completar(String descripcion){
-        ListaTareas.completar(descripcion);
+    public void eliminar(String tarea) {
+        listaTareas.eliminar(tarea);
     }
 
+    public void completar(String tarea) {
+        listaTareas.completar(tarea);
+    }
+
+ 
+    public boolean estaCompletada(String tarea) {
+        for (AgendaTarea t : listaTareas.getTareas()) {
+            if (t != null && t.getTarea().equals(tarea)) {
+                return t.isEstado();
+            }
+        }
+        return false;
+    }
 }
-
