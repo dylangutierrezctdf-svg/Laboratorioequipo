@@ -22,7 +22,7 @@ public class ConversorTemperatura {
         } else if (unidadOrigen.equals("Rankine")) {
             celsius = (valor - 491.67) * 5.0 / 9.0;
         }
-        System.out.println("DENTRO convertir -> celsius calculado=" + celsius);
+       
         double resultado = 0;
 
         if (unidadDestino.equals("Celsius")) {
@@ -34,7 +34,7 @@ public class ConversorTemperatura {
         } else if (unidadDestino.equals("Rankine")) {
             resultado = (celsius + 273.15) * 9.0 / 5.0;
         }
-        System.out.println("DENTRO convertir -> resultado final=" + resultado);
+        
         return resultado;
     }
 }
